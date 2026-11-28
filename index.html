@@ -10,7 +10,10 @@
 
  <!-- Header shared by every view: logo on the left, menu on the right -->
 <header class="site-header">
-  <button type="button" class="logo" data-view="home">Shop</button>
+  <button type="button" class="logo" data-view="home" aria-label="Home">
+  <img src="icons/logo.png" alt="Shop" class="logo-img">
+  <span id="store-name">The Tangerine Store</span>
+</button>
   <nav class="site-nav" aria-label="Main">
     <button type="button" data-view="home" title="Home"><img src="icons/home.svg" alt="Home" class="icon-button__img"></button>
     <button type="button" data-view="browse" title="Browse"><img src="icons/browse.svg" alt="Browse" class="icon-button__img"></button>
@@ -22,59 +25,167 @@
 </header>
 
   <main>
-    <!-- Home view:  the only one visible when the app first starts -->
-    <section id ="view-home" class ="view">
-      <h1>Home</h1>
+    <!-- Home view: the only one visible when the app first starts -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Welcome to our store</h1>
+          <p>Browse our collection of everyday essentials, tech, groceries, and home goods.</p>
+          <button type="button" class="hero-btn" data-view="browse">Shop Now</button>
+        </div>
+
+        <!-- Hero product slideshow (1 product at a time, filled by main.js) -->
+        <div class="hero-slider">
+          <button type="button" id="hero-prev" class="slider-btn" aria-label="Previous product">&lsaquo;</button>
+          <div id="hero-slide" class="hero-slide"></div>
+          <button type="button" id="hero-next" class="slider-btn" aria-label="Next product">&rsaquo;</button>
+        </div>
+      </div>
+
+      <section class="featured-section">
+        <h2>Featured Products</h2>
+        <div id="featured-results"></div>
       </section>
+    </section>
+
     <!-- Browse view: hidden until the router shows it -->
     <section id="view-browse" class="view" hidden>
       <h1>Browse</h1>
-      <!-- Container for the product cards-->
-       <section id="results"></section>
-       </section>
 
-       <!--Single product view(for future)-->
+      <div class="browse-layout">
+        <!-- Left sidebar: accordion filters -->
+        <aside id="filter" class="filter-sidebar">
+          <h2>Departments</h2>
+
+          <!-- Name accordion -->
+          <details class="filter-group" open>
+            <summary>Name</summary>
+            <div class="filter-body">
+              <label class="filter-inline">
+                <input type="checkbox" id="name-check">
+                <input type="search" id="search-input" placeholder="Search products..." aria-label="Search products">
+              </label>
+            </div>
+          </details>
+
+          <!-- Category accordion (filled by main.js using Set) -->
+          <details class="filter-group" open>
+            <summary>Category</summary>
+            <div id="category-list" class="filter-body"></div>
+          </details>
+
+          <!-- Rating accordion -->
+          <details class="filter-group" open>
+            <summary>Rating</summary>
+            <div id="rating-list" class="filter-body">
+              <label class="filter-option">
+                <input type="checkbox" name="rating" value="1">
+                <span class="stars">&#9733;</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="rating" value="2">
+                <span class="stars">&#9733;&#9733;</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="rating" value="3">
+                <span class="stars">&#9733;&#9733;&#9733;</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="rating" value="4">
+                <span class="stars">&#9733;&#9733;&#9733;&#9733;</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="rating" value="5">
+                <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </label>
+            </div>
+          </details>
+
+          <!-- Price accordion -->
+          <details class="filter-group" open>
+            <summary>Price</summary>
+            <div class="filter-body">
+              <label class="filter-price">
+                <input type="checkbox" id="price-under-check">
+                <span>Under $</span>
+                <input type="number" id="price-under" min="0" step="1" placeholder="100" aria-label="Price under">
+              </label>
+              <label class="filter-price">
+                <input type="checkbox" id="price-over-check">
+                <span>Over $</span>
+                <input type="number" id="price-over" min="0" step="1" placeholder="20" aria-label="Price over">
+              </label>
+            </div>
+          </details>
+        </aside>
+
+        <!-- Right side: sort, clear all, and product cards -->
+        <div class="browse-main">
+          <div class="browse-controls">
+            <div class="browse-results-header">
+              <h2>Results (<span id="results-count">0</span>)</h2>
+              <button type="button" id="clear-filters">&times; Clear All</button>
+            </div>
+
+            <div class="browse-sort">
+              <label for="sort-select">Sort</label>
+              <select id="sort-select" aria-label="Sort products">
+                <option value="title-asc" selected>Product Name (A-Z)</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="category-asc">Category</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Container for the product cards -->
+          <section id="results"></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single product view -->
     <section id="view-product" class="view" hidden>
       <h1>Product</h1>
-
     </section>
-       <!--Shopping cart view(for future)-->
+
+    <!-- Shopping cart view -->
     <section id="view-cart" class="view" hidden>
       <h1>Shopping Cart</h1>
-
     </section>
   </main>
 
- 
-
-
 <footer class="site-footer">
     <p>COMP 3512 Assignment 2 | Francis Ang |
-      <a href="https://github.com/fang684/comp3512-assign2">GitHub</a></p>
+      <a href="https://github.com/fang684/comp3512-assign2" target="_blank" rel="noopener">GitHub</a></p>
+      <a href="https://www.flaticon.com/free-icons/orange" title="orange icons">Orange icons created by Magnific - Flaticon</a>
 </footer>
 
-
-<!--WIP-->
-
 <!--About us popup:<dialog>, will be opened and close by main.js-->
-<dialog id ="about-dialog" class="about-dialog">
+<dialog id="about-dialog" class="about-dialog">
 
   <!--First close button for dialogue-->
   <button type="button" class="dialog-close" data-action="close-about" aria-label="Close">&times;</button>
   <h2>About Us</h2>
-Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quasi, ullam?
+  <p>
+    A storefront website built for COMP 3512 Assignment 1 & 2<br>
+    Colour palette inspiration: <a href="https://www.color-hex.com/color-palettes">Here</a><br>
+    Logo source: <a href="https://www.flaticon.com/free-icons/orange" title="orange icons">Here</a><br>
 
+    PS: I was originally going for a <a href="https://store.steampowered.com/">Steam</a> 
+    colour palette but did a last minute change since
+    I wanted something more cartoonish
+  </p>
 
-
-    <h3>Technologies</h3>
-<ul>
-  <li>HTML5 &amp; CSS3</li>
-  <li>JavaScript (ES6 Modules)</li>
-  <li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a> (Google Sans)</li>
-  <li><a href="https://fonts.google.com/icons" target="_blank" rel="noopener">Google Material Icons</a></li>
-  <li>GitHub &amp; GitHub Pages</li>
-</ul>
-
+  <h3>Technologies</h3>
+  <ul>
+    <li>HTML5 &amp; CSS3</li>
+    <li>JavaScript (ES6 Modules, Fetch API, localStorage)</li>
+    <li><a href="https://dummyjson.com/" target="_blank" rel="noopener">DummyJSON API</a></li>
+    <li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a> (Google Sans)</li>
+    <li><a href="https://fonts.google.com/icons" target="_blank" rel="noopener">Google Material Icons</a></li>
+    <li>GitHub &amp; GitHub Pages</li>
+  </ul>
 
   <h3>Created by</h3>
   <p>Francis Ang<br>
@@ -84,10 +195,13 @@ Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quasi, ullam?
   <!--Second close button for dialogue-->
   <p><a href="https://github.com/fang684/comp3512-assign2" target="_blank" rel="noopener">View the source on GitHub</a></p>
   <button type="button" class="dialog-button" data-action="close-about">Close</button>
-  </dialog>
+</dialog>
 
-   <!--Needs type="module" to import the JSON file in main.js -->
-  <script type="module" src="main.js"></script>
+<!-- Toast notification popup -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!--Needs type="module" to run as an ES module in main.js -->
+<script type="module" src="main.js"></script>
 
 </body>
 </html>
