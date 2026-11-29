@@ -1,7 +1,3 @@
-// /*Old import*/
-// import config from './data-minifed.json' with { type: 'json' };
-
-
 /* Gets products from localStorage cache, or fetches them from the API */
 export async function getProducts() 
 {
@@ -41,7 +37,7 @@ async function getProductById(id)
 }
 
 
-/*                         Toast & Helpers section */
+/* Toast & Helpers section */
 
 let toastTimer = null;
 
@@ -58,7 +54,7 @@ function showToast(message)
     toast.textContent = message;
     toast.classList.add('show');
 
-    // Reset timer if another toast is triggered quickly
+    // Reset timer on quick clicks
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() =>
     {
@@ -81,12 +77,12 @@ function formatStars(rating)
 }
 
 
-/*                     CART functionality section */
+/* CART functionality section */
 
 // Constant for cart key
 const CART_KEY = 'cart';
 
-// Remember the user's shipping selections across cart re-renders
+// Keep shipping choices
 let selectedShipping = 'standard';
 let selectedDestination = 'canada';
 
@@ -227,7 +223,7 @@ function calculateShipping(merchandise, method, destination)
 
 // The About dialog, found once and reused by openAbout() and closeAbout()
 const aboutDialog = document.querySelector('#about-dialog');
-// Lookup table: data-action value -> function to run
+// Map data-action to functions
 // (a table avoids a long if / else if chain as more actions are added)
 const NAV_ACTIONS = {
     'open-about': openAbout,
@@ -255,7 +251,7 @@ document.addEventListener('DOMContentLoaded', async() =>
     setupHeroSlider(allProducts);
     renderFeaturedProducts(allProducts);
 
-    // Filter sidebar listeners (event delegation for all checkboxes and inputs)
+    // Filter sidebar listeners
     const filterSidebar = document.querySelector('#filter');
     filterSidebar.addEventListener('input', (event) =>
     {
@@ -310,7 +306,7 @@ document.addEventListener('DOMContentLoaded', async() =>
 /* Sets up the Home page hero product slideshow */
 function setupHeroSlider(products)
 {
-    // Grab top 5 highest-rated products for the slideshow without mutating allProducts
+    // Top 5 rated products for slideshow
     heroProducts = [...products].sort((a, b) => b.rating - a.rating).slice(0, 5);
     heroIndex = 0;
 
@@ -537,6 +533,17 @@ function applyFilters()
     }
 
     renderProducts(filtered);
+
+    // Only show Clear All when at least one filter or search is active
+    const hasFilters =
+        useName ||
+        searchText !== '' ||
+        checkedCategories.length > 0 ||
+        checkedRatings.length > 0 ||
+        useUnder ||
+        useOver;
+
+    document.querySelector('#clear-filters').hidden = !hasFilters;
 }
 
 
